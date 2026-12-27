@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alireza ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at top,#481024,#10070d 70%);
+ color:#fff0f4;font-family:Tahoma,sans-serif;
+ text-align:center;overflow-x:hidden;
+}
+.container{
+ width:90%;max-width:650px;margin:65px auto;
+ padding:30px 20px;background:#180b12ed;
+ border:1px solid #793049;border-radius:24px;
+ box-shadow:0 0 35px #a51d4933;
+}
+.name{
+ font-size:clamp(35px,9vw,55px);
+ color:#f2a5bd;text-shadow:0 0 18px #e94e80;
+ direction:ltr;margin:15px 0 35px;
+}
+h2{color:#f3b2c5;line-height:2}
+p{line-height:2.5;font-size:15px}
+button{
+ border:0;border-radius:14px;padding:14px 28px;
+ font-size:17px;cursor:pointer;transition:all .3s ease;
+}
+.yes{background:#c52e61;color:white;box-shadow:0 0 20px #c52e6177}
+.no{background:#30202a;color:#f4c8d6;border:1px solid #a34a68}
+.buttons{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:35px 0}
+#after,#letter{display:none;animation:show 1.5s ease}
+@keyframes show{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.heart{position:fixed;top:-35px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+audio{width:100%;margin-top:20px}
+.small{color:#bb8b9b;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="container" id="first">
+ <div class="name">𝓐𝓵𝓲𝓻𝓮𝔃𝓪 💞</div>
+ <h2>یه سؤال ازت دارم...</h2>
+ <h2>هنوزم دوستم داری؟</h2>
+ <div class="buttons">
+  <button class="yes" id="yes" onclick="answerYes()">آره 💞</button>
+  <button class="no" onclick="answerNo()">نه 💔</button>
+ </div>
+ <p class="small" id="hint">فقط صادقانه جواب بده...</p>
+</div>
+
+<div class="container" id="after">
+ <h2>می‌دونم شاید دیگه دوستم نداری...</h2>
+ <p>
+ شاید جواب این سؤال رو از قبل می‌دونستم،
+ ولی دلم می‌خواست یه بار دیگه از خودت بشنوم.
+ <br><br>
+ حالا بیا یه چیز دیگه رو هم ببین...
+ </p>
+ <button class="yes" onclick="showLetter()">ادامه 💔</button>
+</div>
+
+<div class="container" id="letter">
+ <div class="name">𝓐𝓵𝓲𝓻𝓮𝔃𝓪 ♡</div>
+ <h2>پنج روز گذشت...</h2>
+ <p>
+ علیرضا...
+ <br><br>
+ می‌دونی، امروز پنج روزه که دیگه مثل قبل نیستیم.
+ پنج روزه که یه چیزی بینمون عوض شده؛
+ پنج روزه که دیگه نمی‌تونم مثل قبل ازت خبر بگیرم
+ و از اتفاقات روزم برات بگم.
+ <br><br>
+ شاید برای تو پنج روز فقط پنج روز باشه،
+ ولی برای من پر از فکر و خاطره بوده.
+ <br><br>
+ عجیبه که آدم چطور می‌تونه از کسی که یه روز
+ تمام دنیای حرف‌هاش بوده،
+ تبدیل بشه به کسی که حتی نمی‌دونه
+ الان باید چی بهش بگه.
+ <br><br>
+ من نمی‌دونم تو این روزها به چی فکر کردی،
+ نمی‌دونم دلت تنگ شده یا نه.
+ <br><br>
+ فقط می‌دونم یه زمانی بود که فکر می‌کردم
+ قراره خیلی بیشتر از این‌ها کنار هم باشیم.
+ <br><br>
+ نمی‌خوام با این نوشته مجبورت کنم برگردی
+ یا چیزی رو دوباره شروع کنی.
+ فقط دلم می‌خواست بدونی چیزی که بینمون بود
+ برای من بی‌ارزش نبود.
+ <br><br>
+ ممنون برای تمام لحظه‌هایی که یه روزی قشنگ بودن.
+ <br><br>
+ شاید دیگه ما، ما نشیم...
+ ولی اون روزها واقعاً وجود داشتن.
+ <br><br>
+ مراقب خودت باش، علیرضا. 💔
+ </p>
+
+ <h2>3:00 AM 🎧</h2>
+ <p class="small">برای شنیدن آهنگ، دکمه زیر رو بزن.</p>
+ <button class="yes" onclick="openMusic()">پخش آهنگ 🎵</button>
+ <p class="small">پخش از منبع آنلاین؛ برای شنیدن باید اینترنت داشته باشی.</p>
+ <p class="small">A LITTLE PLACE FOR YOU ♡</p>
+</div>
+
+<script>
+let size=1;
+let noCount=0;
+
+function answerNo(){
+ noCount++;
+ size=Math.min(size+0.45,5);
+ document.getElementById("yes").style.transform="scale("+size+")";
+ document.getElementById("hint").innerText=
+ ["مطمئنی؟ 🥺","یه بار دیگه فکر کن...","باشه، فهمیدم... 💔"][Math.min(noCount-1,2)];
+
+ if(noCount>=5){
+  document.getElementById("first").style.display="none";
+  document.getElementById("after").style.display="block";
+  hearts();
+ }
+}
+
+function answerYes(){
+ document.getElementById("first").style.display="none";
+ document.getElementById("after").style.display="block";
+ hearts();
+}
+
+function showLetter(){
+ document.getElementById("after").style.display="none";
+ document.getElementById("letter").style.display="block";
+ hearts();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function hearts(){
+ setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText=["💞","💔","🥀","❤️"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*4)+"s";
+  h.style.fontSize=(18+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ },350);
+}
+
+function openMusic(){
+ window.open("https://www.youtube.com/results?search_query=Sajad+Shahi+3AM","_blank");
+}
+</script>
+</body>
+</html>
